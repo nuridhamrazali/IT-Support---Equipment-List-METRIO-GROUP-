@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-forest: #0C4319;
+  --color-forest-dark: #082F12;
+  --color-gold: #9E8356;
+  --color-canvas: #F7F8F5;
+  --color-sage: #EDF2EC;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #F7F8F5;
+    color: #082F12;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Premium Forest Glass Surfaces */
+.forest-glass-panel {
+  background: linear-gradient(135deg, rgba(12, 67, 25, 0.44) 0%, rgba(8, 47, 18, 0.68) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 24px 64px -16px rgba(4, 22, 9, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.forest-glass-dock {
+  background: linear-gradient(165deg, rgba(8, 36, 16, 0.68) 0%, rgba(6, 24, 11, 0.78) 100%);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 54px -16px rgba(2, 12, 5, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.forest-glass-stat {
+  background: linear-gradient(145deg, rgba(14, 52, 25, 0.58) 0%, rgba(7, 29, 13, 0.74) 100%);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  box-shadow: 0 20px 46px -14px rgba(2, 12, 5, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.forest-glass-light {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px) saturate(125%);
+  -webkit-backdrop-filter: blur(20px) saturate(125%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 20px 50px -16px rgba(3, 14, 6, 0.42);
+}
+
+/* Brushed Gold Round Emblem Frames */
+.gold-crest-halo {
+  border-radius: 9999px;
+  border: 1px solid rgba(223, 196, 140, 0.35);
+  background: radial-gradient(circle, rgba(223, 196, 140, 0.14) 0%, rgba(158, 131, 86, 0.04) 70%, transparent 100%);
+  box-shadow: 0 12px 32px -10px rgba(158, 131, 86, 0.45), 0 4px 14px rgba(4, 20, 8, 0.45);
+}
+
+.gold-crest-frame {
+  border-radius: 9999px;
+  background: linear-gradient(
+    135deg,
+    #f6e6b4 0%,
+    #d7b572 28%,
+    #9e8356 52%,
+    #f0d89c 76%,
+    #8d7247 100%
+  );
+  box-shadow:
+    0 4px 16px rgba(158, 131, 86, 0.32),
+    inset 0 1px 1px rgba(255, 252, 235, 0.75),
+    inset 0 -1px 2px rgba(72, 54, 24, 0.45);
+}
+
+.gold-crest-inner {
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 24%, #ffffff 0%, #fafbf8 62%, #eef2e9 100%);
+  border: 1.5px solid rgba(12, 67, 25, 0.18);
+  box-shadow:
+    inset 0 2px 6px rgba(8, 47, 18, 0.08),
+    inset 0 0 0 2px rgba(223, 196, 140, 0.25);
+}
+
+.gold-crest-dark-disc {
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 24%, #175c28 0%, #0c4319 60%, #06250d 100%);
+  border: 1.5px solid rgba(223, 196, 140, 0.45);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Refined thin scrollbars for data grid */
+.forest-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.forest-scroll::-webkit-scrollbar-track {
+  background: #EDF2EC;
+}
+
+.forest-scroll::-webkit-scrollbar-thumb {
+  background: rgba(12, 67, 25, 0.25);
+  border-radius: 4px;
+}
+
+.forest-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(12, 67, 25, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

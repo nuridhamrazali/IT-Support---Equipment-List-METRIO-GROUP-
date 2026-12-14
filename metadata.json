@@ -1,0 +1,6 @@
+{
+  "name": "METRIO GROUP – IT Equipment Master List",
+  "description": "Internal IT Asset Management Portal for Metrio Group powered by Google Sheets and secure role-based authentication.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
