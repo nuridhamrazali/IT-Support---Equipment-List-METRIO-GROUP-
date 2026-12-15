@@ -5,7 +5,24 @@ import type { PortalUser, UserRole } from '../src/types/portal.ts';
 const EPHEMERAL_SESSION_SECRET = crypto.randomBytes(32).toString('hex');
 
 function getSessionSecret(): string {
-  return process.env.SESSION_SECRET?.trim() || EPHEMERAL_SESSION_SECRET;
+  const explicit = process.env.SESSION_SECRET?.trim();
+  if (explicit) return explicit;
+
+  const seedParts = [
+    process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL?.trim() || '',
+    process.env.GOOGLE_PRIVATE_KEY?.trim() || '',
+    process.env.GOOGLE_SPREADSHEET_ID?.trim() || '',
+    process.env.ADMIN_BOOT_PASSWORD?.trim() || '',
+  ].filter(Boolean);
+
+  if (seedParts.length > 0) {
+    return crypto
+      .createHmac('sha256', 'metrio-it-portal-session-fallback-v1')
+      .update(seedParts.join('|'))
+      .digest('hex');
+  }
+
+  return EPHEMERAL_SESSION_SECRET;
 }
 
 export interface SessionPayload {

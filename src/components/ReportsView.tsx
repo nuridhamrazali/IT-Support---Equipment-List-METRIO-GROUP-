@@ -200,7 +200,7 @@ export function ReportsView({
               <option value="department">By Department</option>
               <option value="location">By Location</option>
               <option value="type">By Equipment Type (PC / Notebook)</option>
-              <option value="dateRange">By Request Date Range</option>
+              <option value="dateRange">By Purchase Date Range</option>
               <option value="filtered">Custom Combined Filters</option>
             </select>
           </div>

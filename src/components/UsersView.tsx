@@ -169,14 +169,14 @@ export function UsersView({
       <div className="forest-glass-light rounded-2xl overflow-hidden">
         <div className="overflow-x-auto forest-scroll">
           <table className="w-full border-collapse text-left text-sm">
-            <thead className="bg-[#0C4319] text-white text-xs">
+            <thead className="bg-[#0C4319] text-white text-sm">
               <tr>
-                <th className="px-4 py-3 font-semibold border-b-2 border-[#9E8356]">Name</th>
-                <th className="px-4 py-3 font-semibold border-b-2 border-[#9E8356]">Email</th>
-                <th className="px-4 py-3 font-semibold border-b-2 border-[#9E8356]">Role</th>
-                <th className="px-4 py-3 font-semibold border-b-2 border-[#9E8356]">Status</th>
-                <th className="px-4 py-3 font-semibold border-b-2 border-[#9E8356]">Last Login</th>
-                <th className="px-4 py-3 font-semibold text-right border-b-2 border-[#9E8356]">
+                <th className="px-4 py-3.5 font-semibold border-b-2 border-[#9E8356]">Name</th>
+                <th className="px-4 py-3.5 font-semibold border-b-2 border-[#9E8356]">Email</th>
+                <th className="px-4 py-3.5 font-semibold border-b-2 border-[#9E8356]">Role</th>
+                <th className="px-4 py-3.5 font-semibold border-b-2 border-[#9E8356]">Status</th>
+                <th className="px-4 py-3.5 font-semibold border-b-2 border-[#9E8356]">Last Login</th>
+                <th className="px-4 py-3.5 font-semibold text-right border-b-2 border-[#9E8356]">
                   Actions
                 </th>
               </tr>
@@ -208,10 +208,10 @@ export function UsersView({
                           )}
                         </div>
                         {u.username && (
-                          <div className="text-[11px] font-mono text-[#082F12]/55">@{u.username}</div>
+                          <div className="text-xs font-mono text-[#082F12]/55">@{u.username}</div>
                         )}
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs whitespace-nowrap">{u.email}</td>
+                      <td className="px-4 py-3 font-mono text-sm whitespace-nowrap">{u.email}</td>
                       <td className="px-4 py-3 whitespace-nowrap">
                         <select
                           value={u.role}
@@ -223,16 +223,16 @@ export function UsersView({
                             )
                           }
                           aria-label={`Role for ${u.email}`}
-                          className="h-8 px-2.5 rounded-lg border border-[#0C4319]/20 bg-white text-xs font-semibold text-[#082F12] disabled:opacity-60"
+                          className="h-9 px-2.5 rounded-lg border border-[#0C4319]/20 bg-white text-sm font-semibold text-[#082F12] disabled:opacity-60"
                         >
                           <option value="ADMIN">ADMIN</option>
                           <option value="IT SUPPORT">IT SUPPORT</option>
                         </select>
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap text-xs font-semibold">
+                      <td className="px-4 py-3 whitespace-nowrap text-sm font-semibold">
                         {u.status === 'PENDING' ? (
                           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300">
-                            <Clock className="h-3 w-3" />
+                            <Clock className="h-3.5 w-3.5" />
                             Pending Approval
                           </span>
                         ) : u.status === 'ACTIVE' ? (
@@ -245,7 +245,7 @@ export function UsersView({
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs text-[#082F12]/70 whitespace-nowrap tabular-nums">
+                      <td className="px-4 py-3 font-mono text-sm text-[#082F12]/70 whitespace-nowrap tabular-nums">
                         {u.lastLogin ? formatDateTimeReadable(u.lastLogin) : '—'}
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap text-right">

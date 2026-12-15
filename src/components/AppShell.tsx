@@ -151,10 +151,10 @@ export function AppShell({
             />
             {expanded && (
               <div className="min-w-0 flex-1">
-                <p className="text-[11px] font-semibold tracking-[0.16em] text-[#DFC48C] truncate">
+                <p className="text-xs font-semibold tracking-[0.14em] text-[#DFC48C] truncate">
                   {settings.companyName || 'METRIO GROUP'}
                 </p>
-                <p className="font-display text-xs font-bold text-white truncate mt-0.5">
+                <p className="font-display text-sm font-bold text-white truncate mt-0.5">
                   {settings.appTitle || 'IT EQUIPMENT MASTER LIST'}
                 </p>
               </div>
@@ -221,7 +221,7 @@ export function AppShell({
                 aria-label={item.label}
                 className={`group relative flex items-center transition-colors whitespace-nowrap ${
                   expanded
-                    ? 'w-full gap-3 px-4 py-2.5 rounded-2xl text-sm font-medium text-left'
+                    ? 'w-full gap-3 px-4 py-2.5 rounded-2xl text-[15px] font-medium text-left'
                     : 'h-10 w-10 justify-center rounded-full'
                 } ${
                   isActive
@@ -283,7 +283,7 @@ export function AppShell({
               <div className="px-2">
                 <p className="text-sm font-semibold text-white truncate">{user.name}</p>
                 <p className="text-xs text-white/65 truncate">{user.email}</p>
-                <p className="text-[11px] font-semibold text-[#DFC48C] mt-1">{user.role}</p>
+                <p className="text-xs font-semibold text-[#DFC48C] mt-1">{user.role}</p>
               </div>
 
               <button
@@ -292,9 +292,9 @@ export function AppShell({
                   e.stopPropagation();
                   onSignOut();
                 }}
-                className="w-full h-10 px-3 rounded-2xl bg-white/10 hover:bg-white/18 border border-white/12 text-white text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                className="w-full h-10 px-3 rounded-2xl bg-white/10 hover:bg-white/18 border border-white/12 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
               >
-                <LogOut className="h-3.5 w-3.5" />
+                <LogOut className="h-4 w-4" />
                 Sign Out
               </button>
             </>
@@ -412,7 +412,7 @@ export function AppShell({
                 <Menu className="h-5 w-5" />
               </button>
 
-              <div className="flex items-center gap-2 text-sm min-w-0">
+              <div className="flex items-center gap-2 text-base min-w-0">
                 <span className="hidden sm:inline text-white/65 font-medium whitespace-nowrap">
                   {settings.companyName || 'METRIO GROUP'}
                 </span>
@@ -438,9 +438,9 @@ export function AppShell({
                   href={spreadsheetUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-white/18 bg-white/8 hover:bg-white/16 text-xs font-medium text-white transition-colors whitespace-nowrap shrink-0"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/18 bg-white/8 hover:bg-white/16 text-sm font-medium text-white transition-colors whitespace-nowrap shrink-0"
                 >
-                  <ExternalLink className="h-3.5 w-3.5 text-[#DFC48C]" />
+                  <ExternalLink className="h-4 w-4 text-[#DFC48C]" />
                   Google Sheet
                 </a>
               )}
@@ -448,9 +448,9 @@ export function AppShell({
                 type="button"
                 onClick={onSync}
                 disabled={syncing}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 disabled:opacity-60"
               >
-                <RefreshCw className={`h-3.5 w-3.5 text-[#DFC48C] ${syncing ? 'animate-spin' : ''}`} />
+                <RefreshCw className={`h-4 w-4 text-[#DFC48C] ${syncing ? 'animate-spin' : ''}`} />
                 <span>{syncing ? 'Syncing...' : 'Sync Sheet'}</span>
               </button>
             </div>

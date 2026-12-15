@@ -72,7 +72,7 @@ type SortKey =
   | 'remarks';
 
 const COLUMNS: Array<{ key: SortKey; label: string; align?: 'right' | 'left' }> = [
-  { key: 'requestDate', label: 'Request Date' },
+  { key: 'requestDate', label: 'Purchase Date' },
   { key: 'loc', label: 'Loc.' },
   { key: 'dept', label: 'Dept.' },
   { key: 'name', label: 'Name' },
@@ -488,9 +488,9 @@ export function EquipmentListView({
           </select>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#0C4319]/8 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#0C4319]/8 text-sm">
           <div className="flex flex-wrap items-center gap-3">
-            <label className="flex items-center gap-2 text-[#082F12]/70">
+            <label className="flex items-center gap-2 text-[#082F12]/75">
               <span>Date From</span>
               <input
                 type="date"
@@ -499,10 +499,10 @@ export function EquipmentListView({
                   setFilters((f) => ({ ...f, dateFrom: e.target.value }));
                   setPage(1);
                 }}
-                className="h-8 px-2.5 rounded-lg border border-[#0C4319]/20 bg-[#F7F8F5] text-[#082F12]"
+                className="h-9 px-2.5 rounded-lg border border-[#0C4319]/20 bg-[#F7F8F5] text-sm text-[#082F12]"
               />
             </label>
-            <label className="flex items-center gap-2 text-[#082F12]/70">
+            <label className="flex items-center gap-2 text-[#082F12]/75">
               <span>Date To</span>
               <input
                 type="date"
@@ -511,23 +511,23 @@ export function EquipmentListView({
                   setFilters((f) => ({ ...f, dateTo: e.target.value }));
                   setPage(1);
                 }}
-                className="h-8 px-2.5 rounded-lg border border-[#0C4319]/20 bg-[#F7F8F5] text-[#082F12]"
+                className="h-9 px-2.5 rounded-lg border border-[#0C4319]/20 bg-[#F7F8F5] text-sm text-[#082F12]"
               />
             </label>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-[#082F12]/70">
+          <div className="flex flex-wrap items-center gap-3 text-[#082F12]/75">
             <button
               type="button"
               onClick={() => setShowActions((prev) => !prev)}
               aria-pressed={showActions}
-              className={`h-8 px-3 rounded-lg border text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
+              className={`h-9 px-3 rounded-lg border text-sm font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
                 showActions
                   ? 'bg-[#0C4319] text-white border-[#0C4319]'
                   : 'bg-white text-[#082F12] border-[#0C4319]/20 hover:bg-[#EDF2EC]'
               }`}
             >
-              <SlidersHorizontal className="h-3.5 w-3.5" />
+              <SlidersHorizontal className="h-4 w-4" />
               {showActions ? 'Hide Actions' : 'Show Actions'}
             </button>
 
@@ -540,7 +540,7 @@ export function EquipmentListView({
                   setPage(1);
                 }}
                 aria-label="Rows per page"
-                className="h-8 px-2 rounded-lg border border-[#0C4319]/20 bg-[#F7F8F5] text-[#082F12] font-medium"
+                className="h-9 px-2.5 rounded-lg border border-[#0C4319]/20 bg-[#F7F8F5] text-sm text-[#082F12] font-medium"
               >
                 <option value={10}>10</option>
                 <option value={25}>25</option>
@@ -562,14 +562,14 @@ export function EquipmentListView({
             tableDrag.isDragging ? 'cursor-grabbing select-none' : 'cursor-grab'
           }`}
         >
-          <table className="w-full border-collapse text-left text-xs">
+          <table className="w-full border-collapse text-left text-sm">
             <thead className="sticky top-0 z-10 bg-[#0C4319] text-white">
               <tr>
                 {COLUMNS.map((col) => (
                   <th
                     key={col.key}
                     scope="col"
-                    className={`px-3.5 py-3 font-semibold whitespace-nowrap border-b-2 border-[#9E8356] ${
+                    className={`px-4 py-3.5 font-semibold whitespace-nowrap border-b-2 border-[#9E8356] ${
                       col.align === 'right' ? 'text-right' : 'text-left'
                     }`}
                   >
@@ -582,7 +582,7 @@ export function EquipmentListView({
                     >
                       <span>{col.label}</span>
                       <ArrowDownUp
-                        className={`h-3 w-3 ${
+                        className={`h-3.5 w-3.5 ${
                           sortKey === col.key ? 'text-[#9E8356]' : 'text-white/50'
                         }`}
                       />
@@ -592,7 +592,7 @@ export function EquipmentListView({
                 {showActions && (
                   <th
                     scope="col"
-                    className="sticky right-0 bg-[#082F12] px-3.5 py-3 font-semibold text-right whitespace-nowrap border-b-2 border-[#9E8356]"
+                    className="sticky right-0 bg-[#082F12] px-4 py-3.5 font-semibold text-right whitespace-nowrap border-b-2 border-[#9E8356]"
                   >
                     Actions
                   </th>
@@ -709,7 +709,7 @@ export function EquipmentListView({
         </div>
 
         {/* Pagination Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-4 px-4 py-3 bg-[#F7F8F5] border-t border-[#0C4319]/10 text-xs text-[#082F12]/75">
+        <div className="flex flex-wrap items-center justify-between gap-4 px-4 py-3 bg-[#F7F8F5] border-t border-[#0C4319]/10 text-sm text-[#082F12]/75">
           <span className="tabular-nums">
             Page {safePage} of {totalPages} · {sorted.length} records · Drag table left or right · Click any row for details or Show Actions
           </span>
@@ -718,19 +718,19 @@ export function EquipmentListView({
               type="button"
               disabled={safePage <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="h-8 px-3 rounded-lg border border-[#0C4319]/20 bg-white hover:bg-[#EDF2EC] disabled:opacity-40 inline-flex items-center gap-1 font-medium"
+              className="h-9 px-3 rounded-lg border border-[#0C4319]/20 bg-white hover:bg-[#EDF2EC] disabled:opacity-40 inline-flex items-center gap-1 font-medium"
             >
-              <ChevronLeft className="h-3.5 w-3.5" />
+              <ChevronLeft className="h-4 w-4" />
               Prev
             </button>
             <button
               type="button"
               disabled={safePage >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="h-8 px-3 rounded-lg border border-[#0C4319]/20 bg-white hover:bg-[#EDF2EC] disabled:opacity-40 inline-flex items-center gap-1 font-medium"
+              className="h-9 px-3 rounded-lg border border-[#0C4319]/20 bg-white hover:bg-[#EDF2EC] disabled:opacity-40 inline-flex items-center gap-1 font-medium"
             >
               Next
-              <ChevronRight className="h-3.5 w-3.5" />
+              <ChevronRight className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -746,10 +746,10 @@ export function EquipmentListView({
           <div className="w-full max-w-2xl bg-white rounded-2xl border border-[#0C4319]/15 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
             <div className="flex items-center justify-between px-6 py-4 bg-[#0C4319] text-white">
               <div>
-                <p className="text-xs text-[#9E8356] font-semibold font-mono">
+                <p className="text-sm text-[#DFC48C] font-semibold font-mono">
                   {detailRecord.runningNo}
                 </p>
-                <h3 className="font-display text-lg font-bold mt-0.5">
+                <h3 className="font-display text-xl font-bold mt-0.5">
                   {detailRecord.computerName || detailRecord.model}
                 </h3>
               </div>
@@ -762,10 +762,10 @@ export function EquipmentListView({
               </button>
             </div>
 
-            <div className="p-6 overflow-y-auto space-y-6 text-sm">
+            <div className="p-6 overflow-y-auto space-y-6 text-base">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <span className="text-xs text-[#082F12]/55">Request Date</span>
+                  <span className="text-xs text-[#082F12]/55">Purchase Date</span>
                   <p className="font-medium font-mono mt-0.5">
                     {formatDateDmy(detailRecord.requestDate)}
                   </p>
@@ -872,7 +872,7 @@ export function EquipmentListView({
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#0C4319]/10 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#082F12]/65">
+              <div className="pt-4 border-t border-[#0C4319]/10 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#082F12]/65">
                 <div>Created By: {detailRecord.createdBy || '—'}</div>
                 <div>Created At: {formatDateTimeReadable(detailRecord.createdAt)}</div>
                 <div>Last Edited By: {detailRecord.updatedBy || '—'}</div>

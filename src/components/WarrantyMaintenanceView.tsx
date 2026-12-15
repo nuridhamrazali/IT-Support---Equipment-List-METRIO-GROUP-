@@ -131,31 +131,31 @@ function WarrantyBadge({
   if (status === 'EXPIRED') {
     const overdueDays = daysRemaining !== null ? Math.abs(daysRemaining) : 0;
     return (
-      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-red-100 text-red-800 border border-red-200 text-xs font-semibold whitespace-nowrap">
-        <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
+      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-red-100 text-red-800 border border-red-200 text-sm font-semibold whitespace-nowrap">
+        <ShieldAlert className="h-4 w-4 shrink-0" />
         Expired{overdueDays > 0 ? ` (${overdueDays}d ago)` : ''}
       </span>
     );
   }
   if (status === 'EXPIRING_SOON') {
     return (
-      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold whitespace-nowrap">
-        <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 border border-amber-200 text-sm font-semibold whitespace-nowrap">
+        <AlertTriangle className="h-4 w-4 shrink-0" />
         Expiring in {daysRemaining}d
       </span>
     );
   }
   if (status === 'ACTIVE') {
     return (
-      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold whitespace-nowrap">
-        <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200 text-sm font-semibold whitespace-nowrap">
+        <ShieldCheck className="h-4 w-4 shrink-0" />
         Active · {formatDateDmy(expiryIso)}
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200 text-xs font-medium whitespace-nowrap">
-      <Clock className="h-3.5 w-3.5 shrink-0" />
+    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 border border-slate-200 text-sm font-medium whitespace-nowrap">
+      <Clock className="h-4 w-4 shrink-0" />
       Not Set
     </span>
   );
@@ -406,14 +406,14 @@ export function WarrantyMaintenanceView({
       <div className="forest-glass-light rounded-2xl p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="font-display text-base font-bold text-[#0C4319]">
+            <h3 className="font-display text-lg font-bold text-[#0C4319]">
               Select Equipment Device
             </h3>
-            <p className="text-xs text-[#082F12]/65">
+            <p className="text-sm text-[#082F12]/65">
               Search and pick any computer or laptop to manage its warranty expiry and maintenance history.
             </p>
           </div>
-          <span className="text-xs font-semibold text-[#0C4319] bg-[#EDF2EC] border border-[#0C4319]/15 px-3 py-1 rounded-lg tabular-nums">
+          <span className="text-sm font-semibold text-[#0C4319] bg-[#EDF2EC] border border-[#0C4319]/15 px-3 py-1 rounded-lg tabular-nums">
             {filteredDevices.length} of {enrichedDevices.length} devices
           </span>
         </div>
@@ -436,7 +436,7 @@ export function WarrantyMaintenanceView({
               value={deviceKindFilter}
               onChange={(e) => setDeviceKindFilter(e.target.value as 'ALL' | 'Notebook' | 'PC')}
               aria-label="Filter by Device Type"
-              className="w-full h-10 px-3 rounded-xl border border-[#0C4319]/20 bg-white text-xs font-medium text-[#082F12]"
+              className="w-full h-10 px-3 rounded-xl border border-[#0C4319]/20 bg-white text-sm font-medium text-[#082F12]"
             >
               <option value="ALL">All Types</option>
               <option value="Notebook">Laptop Only</option>
@@ -449,7 +449,7 @@ export function WarrantyMaintenanceView({
               value={warrantyFilter}
               onChange={(e) => setWarrantyFilter(e.target.value as 'ALL' | WarrantyHealthStatus)}
               aria-label="Filter by Warranty Status"
-              className="w-full h-10 px-3 rounded-xl border border-[#0C4319]/20 bg-white text-xs font-medium text-[#082F12]"
+              className="w-full h-10 px-3 rounded-xl border border-[#0C4319]/20 bg-white text-sm font-medium text-[#082F12]"
             >
               <option value="ALL">All Warranty Status</option>
               <option value="ACTIVE">Active Warranty</option>
@@ -465,9 +465,9 @@ export function WarrantyMaintenanceView({
               onClick={resetFilters}
               title="Reset Filters"
               aria-label="Reset Filters"
-              className="w-full h-10 px-3 rounded-xl border border-[#0C4319]/20 bg-white hover:bg-[#EDF2EC] text-[#082F12] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+              className="w-full h-10 px-3 rounded-xl border border-[#0C4319]/20 bg-white hover:bg-[#EDF2EC] text-[#082F12] text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <RotateCcw className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -525,17 +525,17 @@ export function WarrantyMaintenanceView({
           <div className="rounded-xl border border-[#0C4319]/15 bg-[#F7F8F5] p-4 sm:p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#0C4319]/10">
               <div className="flex items-center gap-2">
-                <span className="h-7 w-7 rounded-lg bg-[#0C4319] text-[#DFC48C] flex items-center justify-center shrink-0">
+                <span className="h-8 w-8 rounded-lg bg-[#0C4319] text-[#DFC48C] flex items-center justify-center shrink-0">
                   {selectedDevice.record.pcNotebook === 'Notebook' ? (
-                    <Laptop className="h-3.5 w-3.5" />
+                    <Laptop className="h-4 w-4" />
                   ) : (
-                    <Monitor className="h-3.5 w-3.5" />
+                    <Monitor className="h-4 w-4" />
                   )}
                 </span>
-                <h4 className="font-display text-sm font-bold text-[#0C4319]">
+                <h4 className="font-display text-base font-bold text-[#0C4319]">
                   Complete Device Details
                 </h4>
-                <span className="text-xs font-mono text-[#082F12]/60">
+                <span className="text-sm font-mono text-[#082F12]/60">
                   ({selectedDevice.record.runningNo})
                 </span>
               </div>
@@ -547,53 +547,53 @@ export function WarrantyMaintenanceView({
                   expiryIso={selectedDevice.warranty.expiryIso}
                 />
                 {selectedDevice.totalMaintCost > 0 && (
-                  <span className="px-2.5 py-0.5 rounded-md bg-white border border-[#9E8356]/35 text-xs font-mono font-semibold text-[#0C4319]">
+                  <span className="px-2.5 py-1 rounded-md bg-white border border-[#9E8356]/35 text-sm font-mono font-semibold text-[#0C4319]">
                     Total Repair Cost: {formatRm(selectedDevice.totalMaintCost)}
                   </span>
                 )}
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
               <div>
-                <span className="text-[#082F12]/55">Computer Name</span>
+                <span className="text-[#082F12]/60">Computer Name</span>
                 <p className="font-semibold text-[#082F12] font-mono mt-0.5">
                   {selectedDevice.record.computerName || selectedDevice.deviceName}
                 </p>
               </div>
               <div>
-                <span className="text-[#082F12]/55">User (Assigned Staff)</span>
+                <span className="text-[#082F12]/60">User (Assigned Staff)</span>
                 <p className="font-semibold text-[#082F12] mt-0.5">
                   {selectedDevice.record.name || '—'}
                 </p>
               </div>
               <div>
-                <span className="text-[#082F12]/55">Model</span>
+                <span className="text-[#082F12]/60">Model</span>
                 <p className="font-semibold text-[#082F12] mt-0.5">
                   {selectedDevice.record.model || '—'}
                 </p>
               </div>
               <div>
-                <span className="text-[#082F12]/55">Service Tag</span>
+                <span className="text-[#082F12]/60">Service Tag</span>
                 <p className="font-mono font-semibold text-[#0C4319] mt-0.5">
                   {selectedDevice.record.serviceTagNo || '—'}
                 </p>
               </div>
               <div>
-                <span className="text-[#082F12]/55">Warranty</span>
+                <span className="text-[#082F12]/60">Warranty</span>
                 <p className="font-medium text-[#082F12] mt-0.5">
                   {selectedDevice.warranty.periodLabel}
                   {selectedDevice.warrantyRange ? ` (${selectedDevice.warrantyRange})` : ''}
                 </p>
               </div>
               <div>
-                <span className="text-[#082F12]/55">Location</span>
+                <span className="text-[#082F12]/60">Location</span>
                 <p className="font-medium text-[#082F12] mt-0.5">
                   {selectedDevice.record.loc || '—'}
                 </p>
               </div>
               <div className="sm:col-span-2 lg:col-span-3">
-                <span className="text-[#082F12]/55">Spec</span>
+                <span className="text-[#082F12]/60">Spec</span>
                 <p className="font-medium text-[#082F12]/85 mt-0.5">
                   {selectedDevice.specSummary || 'CPU / RAM / Storage specs not set'}
                 </p>
@@ -608,12 +608,12 @@ export function WarrantyMaintenanceView({
         <div className="forest-glass-light rounded-2xl p-5 sm:p-6 space-y-6">
           {/* Warranty Period & Expiry Coverage */}
           <section className="rounded-xl border border-[#0C4319]/15 bg-[#F7F8F5] p-4 sm:p-5">
-            <p className="text-xs font-semibold text-[#0C4319] mb-2.5">
+            <p className="text-sm font-semibold text-[#0C4319] mb-3">
               Warranty Period &amp; Expiry Coverage
             </p>
             <div className="flex flex-wrap items-end gap-3">
               <div className="min-w-[160px] flex-1">
-                <label className="block text-[11px] font-medium text-[#082F12]/70 mb-1">
+                <label className="block text-xs font-medium text-[#082F12]/70 mb-1">
                   Warranty Period
                 </label>
                 <select
@@ -647,7 +647,7 @@ export function WarrantyMaintenanceView({
                       if (computed) setEditWarrantyExpiry(computed);
                     }
                   }}
-                  className="w-full h-9 px-2.5 rounded-lg border border-[#0C4319]/20 bg-white text-xs text-[#082F12]"
+                  className="w-full h-10 px-3 rounded-lg border border-[#0C4319]/20 bg-white text-sm text-[#082F12]"
                 >
                   <option value="">Not Set</option>
                   {WARRANTY_PRESETS.map((p) => (
@@ -659,16 +659,16 @@ export function WarrantyMaintenanceView({
               </div>
 
               <div className="min-w-[130px]">
-                <label className="block text-[11px] font-medium text-[#082F12]/70 mb-1">
+                <label className="block text-xs font-medium text-[#082F12]/70 mb-1">
                   Start Date
                 </label>
-                <div className="h-9 px-2.5 rounded-lg border border-[#0C4319]/15 bg-[#EDF2EC]/70 text-xs font-mono text-[#082F12]/80 flex items-center">
+                <div className="h-10 px-3 rounded-lg border border-[#0C4319]/15 bg-[#EDF2EC]/70 text-sm font-mono text-[#082F12]/80 flex items-center">
                   {formatDateDmy(selectedDevice.record.requestDate)}
                 </div>
               </div>
 
               <div className="min-w-[160px] flex-1">
-                <label className="block text-[11px] font-medium text-[#082F12]/70 mb-1">
+                <label className="block text-xs font-medium text-[#082F12]/70 mb-1">
                   End Date
                 </label>
                 <input
@@ -679,7 +679,7 @@ export function WarrantyMaintenanceView({
                     setEditWarrantyExpiry(e.target.value);
                     if (!editWarrantyPeriod) setEditWarrantyPeriod('Custom');
                   }}
-                  className="w-full h-9 px-2.5 rounded-lg border border-[#0C4319]/20 bg-white text-xs text-[#082F12] disabled:bg-slate-100"
+                  className="w-full h-10 px-3 rounded-lg border border-[#0C4319]/20 bg-white text-sm text-[#082F12] disabled:bg-slate-100"
                 />
               </div>
 
@@ -687,9 +687,9 @@ export function WarrantyMaintenanceView({
                 type="button"
                 onClick={handleSaveWarranty}
                 disabled={savingWarranty}
-                className="h-9 px-3.5 rounded-lg bg-[#0C4319] hover:bg-[#082F12] text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-60 whitespace-nowrap transition-colors"
+                className="h-10 px-4 rounded-lg bg-[#0C4319] hover:bg-[#082F12] text-white text-sm font-semibold inline-flex items-center gap-1.5 disabled:opacity-60 whitespace-nowrap transition-colors"
               >
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#DFC48C]" />
+                <CheckCircle2 className="h-4 w-4 text-[#DFC48C]" />
                 {savingWarranty ? 'Saving...' : 'Update Warranty'}
               </button>
             </div>
@@ -699,12 +699,12 @@ export function WarrantyMaintenanceView({
           <section className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h4 className="font-display text-base font-bold text-[#0C4319] flex items-center gap-2">
+                <h4 className="font-display text-lg font-bold text-[#0C4319] flex items-center gap-2">
                   <Wrench className="h-4 w-4 text-[#9E8356]" />
                   Maintenance Logs ({selectedDevice.deviceLogs.length}{' '}
                   {selectedDevice.deviceLogs.length === 1 ? 'time' : 'times'} serviced)
                 </h4>
-                <p className="text-xs text-[#082F12]/65">
+                <p className="text-sm text-[#082F12]/65">
                   Tracks how many times this device was repaired, serviced, or upgraded (screen, keyboard, RAM, SSD).
                 </p>
               </div>
@@ -712,9 +712,9 @@ export function WarrantyMaintenanceView({
               <button
                 type="button"
                 onClick={() => setShowAddMaintenanceForm((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0C4319] hover:bg-[#082F12] text-white text-xs font-semibold transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0C4319] hover:bg-[#082F12] text-white text-sm font-semibold transition-colors whitespace-nowrap"
               >
-                <Plus className="h-3.5 w-3.5 text-[#DFC48C]" />
+                <Plus className="h-4 w-4 text-[#DFC48C]" />
                 {showAddMaintenanceForm ? 'Hide Form' : 'Log Maintenance'}
               </button>
             </div>
@@ -722,21 +722,21 @@ export function WarrantyMaintenanceView({
             {showAddMaintenanceForm && (
               <form
                 onSubmit={handleCreateMaintenance}
-                className="rounded-xl border border-[#9E8356]/40 bg-[#FAF8F3] p-4 space-y-3"
+                className="rounded-xl border border-[#9E8356]/40 bg-[#FAF8F3] p-4 sm:p-5 space-y-3.5"
               >
-                <p className="text-xs font-bold text-[#0C4319]">
+                <p className="text-sm font-bold text-[#0C4319]">
                   Record New Maintenance / Hardware Upgrade
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <div>
-                    <label className="block text-[11px] font-semibold text-[#082F12]/75 mb-1">
+                    <label className="block text-xs font-semibold text-[#082F12]/75 mb-1">
                       Maintenance Type <span className="text-red-700">*</span>
                     </label>
                     <select
                       required
                       value={maintCategory}
                       onChange={(e) => setMaintCategory(e.target.value)}
-                      className="w-full h-9 px-2.5 rounded-lg border border-[#0C4319]/20 bg-white text-xs text-[#082F12]"
+                      className="w-full h-10 px-3 rounded-lg border border-[#0C4319]/20 bg-white text-sm text-[#082F12]"
                     >
                       {MAINTENANCE_CATEGORIES.map((cat) => (
                         <option key={cat} value={cat}>
@@ -747,7 +747,7 @@ export function WarrantyMaintenanceView({
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-[#082F12]/75 mb-1">
+                    <label className="block text-xs font-semibold text-[#082F12]/75 mb-1">
                       Service Date <span className="text-red-700">*</span>
                     </label>
                     <input
@@ -755,12 +755,12 @@ export function WarrantyMaintenanceView({
                       required
                       value={maintDate}
                       onChange={(e) => setMaintDate(e.target.value)}
-                      className="w-full h-9 px-2.5 rounded-lg border border-[#0C4319]/20 bg-white text-xs text-[#082F12]"
+                      className="w-full h-10 px-3 rounded-lg border border-[#0C4319]/20 bg-white text-sm text-[#082F12]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-[#082F12]/75 mb-1">
+                    <label className="block text-xs font-semibold text-[#082F12]/75 mb-1">
                       Performed By / Vendor
                     </label>
                     <input
@@ -768,12 +768,12 @@ export function WarrantyMaintenanceView({
                       value={maintPerformedBy}
                       onChange={(e) => setMaintPerformedBy(e.target.value)}
                       placeholder="Technician or vendor name"
-                      className="w-full h-9 px-2.5 rounded-lg border border-[#0C4319]/20 bg-white text-xs text-[#082F12]"
+                      className="w-full h-10 px-3 rounded-lg border border-[#0C4319]/20 bg-white text-sm text-[#082F12]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-[#082F12]/75 mb-1">
+                    <label className="block text-xs font-semibold text-[#082F12]/75 mb-1">
                       Cost (RM)
                     </label>
                     <input
@@ -783,13 +783,13 @@ export function WarrantyMaintenanceView({
                       value={maintCostRm}
                       onChange={(e) => setMaintCostRm(e.target.value)}
                       placeholder="0.00"
-                      className="w-full h-9 px-2.5 rounded-lg border border-[#0C4319]/20 bg-white font-mono text-xs text-[#082F12]"
+                      className="w-full h-10 px-3 rounded-lg border border-[#0C4319]/20 bg-white font-mono text-sm text-[#082F12]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-[#082F12]/75 mb-1">
+                  <label className="block text-xs font-semibold text-[#082F12]/75 mb-1">
                     Parts Replaced / Work Details <span className="text-red-700">*</span>
                   </label>
                   <textarea
@@ -798,7 +798,7 @@ export function WarrantyMaintenanceView({
                     value={maintDescription}
                     onChange={(e) => setMaintDescription(e.target.value)}
                     placeholder="e.g., Upgraded RAM from 8GB to 16GB DDR4 and replaced 500GB HDD with 512GB Samsung SSD."
-                    className="w-full p-2.5 rounded-lg border border-[#0C4319]/20 bg-white text-xs text-[#082F12]"
+                    className="w-full p-3 rounded-lg border border-[#0C4319]/20 bg-white text-sm text-[#082F12]"
                   />
                 </div>
 
@@ -807,14 +807,14 @@ export function WarrantyMaintenanceView({
                     type="button"
                     onClick={() => setShowAddMaintenanceForm(false)}
                     disabled={savingMaintenance}
-                    className="px-3 py-1.5 rounded-lg border border-[#0C4319]/20 bg-white text-xs font-medium text-[#082F12]"
+                    className="px-3.5 py-2 rounded-lg border border-[#0C4319]/20 bg-white text-sm font-medium text-[#082F12]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={savingMaintenance}
-                    className="px-4 py-1.5 rounded-lg bg-[#0C4319] hover:bg-[#082F12] text-white text-xs font-semibold disabled:opacity-60 transition-colors"
+                    className="px-4 py-2 rounded-lg bg-[#0C4319] hover:bg-[#082F12] text-white text-sm font-semibold disabled:opacity-60 transition-colors"
                   >
                     {savingMaintenance ? 'Saving to Sheet...' : 'Save Maintenance Log'}
                   </button>
@@ -824,7 +824,7 @@ export function WarrantyMaintenanceView({
 
             {/* Existing Maintenance History List for Selected Device */}
             {selectedDevice.deviceLogs.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[#0C4319]/20 p-6 text-center text-xs text-[#082F12]/60">
+              <div className="rounded-xl border border-dashed border-[#0C4319]/20 p-6 text-center text-sm text-[#082F12]/60">
                 No maintenance, replacement, or upgrade logs recorded for this device yet.
               </div>
             ) : (
@@ -836,25 +836,25 @@ export function WarrantyMaintenanceView({
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#0C4319]/10 text-[#0C4319] text-xs font-bold">
-                          <Wrench className="h-3 w-3 text-[#9E8356]" />
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#0C4319]/10 text-[#0C4319] text-sm font-bold">
+                          <Wrench className="h-3.5 w-3.5 text-[#9E8356]" />
                           {entry.category}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-xs font-mono text-[#082F12]/70">
-                          <Calendar className="h-3 w-3" />
+                        <span className="inline-flex items-center gap-1 text-sm font-mono text-[#082F12]/70">
+                          <Calendar className="h-3.5 w-3.5" />
                           {formatDateDmy(entry.maintenanceDate)}
                         </span>
                       </div>
-                      <span className="font-mono text-xs font-semibold text-[#0C4319]">
+                      <span className="font-mono text-sm font-semibold text-[#0C4319]">
                         {formatRm(entry.costRm)}
                       </span>
                     </div>
 
-                    <p className="mt-2 text-xs text-[#082F12] leading-relaxed">
+                    <p className="mt-2.5 text-sm text-[#082F12] leading-relaxed">
                       {entry.description}
                     </p>
 
-                    <div className="mt-2.5 pt-2 border-t border-[#0C4319]/8 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#082F12]/60">
+                    <div className="mt-2.5 pt-2 border-t border-[#0C4319]/8 flex flex-wrap items-center justify-between gap-2 text-xs text-[#082F12]/60">
                       <span>Performed By: {entry.performedBy || '—'}</span>
                       <span>
                         Logged By: {entry.createdBy || '—'} ·{' '}

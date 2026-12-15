@@ -328,13 +328,13 @@ export function EquipmentFormView({
         <div className="p-6 sm:p-8 space-y-8">
           {/* A. REQUEST INFORMATION */}
           <section>
-            <h3 className="font-display text-sm font-bold tracking-wide text-[#0C4319] pb-3 border-b border-[#0C4319]/12">
-              A. Request Information
+            <h3 className="font-display text-base font-bold tracking-wide text-[#0C4319] pb-3 border-b border-[#0C4319]/12">
+              A. Purchase Information
             </h3>
             <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-[#082F12]/80 mb-1.5">
-                  Request Date <span className="text-red-700">*</span>
+                <label className="block text-sm font-semibold text-[#082F12]/80 mb-1.5">
+                  Purchase Date <span className="text-red-700">*</span>
                 </label>
                 <input
                   type="date"
@@ -361,7 +361,7 @@ export function EquipmentFormView({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#082F12]/80 mb-1.5">
+                <label className="block text-sm font-semibold text-[#082F12]/80 mb-1.5">
                   Loc. (Location) <span className="text-red-700">*</span>
                 </label>
                 <select
@@ -383,7 +383,7 @@ export function EquipmentFormView({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#082F12]/80 mb-1.5">
+                <label className="block text-sm font-semibold text-[#082F12]/80 mb-1.5">
                   Dept. (Department) <span className="text-red-700">*</span>
                 </label>
                 <select
@@ -405,7 +405,7 @@ export function EquipmentFormView({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#082F12]/80 mb-1.5">
+                <label className="block text-sm font-semibold text-[#082F12]/80 mb-1.5">
                   Name (Assigned Staff) <span className="text-red-700">*</span>
                 </label>
                 <input
@@ -422,12 +422,12 @@ export function EquipmentFormView({
 
           {/* B. EQUIPMENT INFORMATION */}
           <section>
-            <h3 className="font-display text-sm font-bold tracking-wide text-[#0C4319] pb-3 border-b border-[#0C4319]/12">
+            <h3 className="font-display text-base font-bold tracking-wide text-[#0C4319] pb-3 border-b border-[#0C4319]/12">
               B. Equipment Information
             </h3>
             <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-[#082F12]/80 mb-1.5">
+                <label className="block text-sm font-semibold text-[#082F12]/80 mb-1.5">
                   PC / Notebook <span className="text-red-700">*</span>
                 </label>
                 <select
@@ -485,7 +485,7 @@ export function EquipmentFormView({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#082F12]/80 mb-1.5">
+                <label className="block text-sm font-semibold text-[#082F12]/80 mb-1.5">
                   Computer Name
                 </label>
                 <input
@@ -498,7 +498,7 @@ export function EquipmentFormView({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#082F12]/80 mb-1.5">
+                <label className="block text-sm font-semibold text-[#082F12]/80 mb-1.5">
                   Service Tag No. <span className="text-red-700">*</span>
                 </label>
                 <input
@@ -521,7 +521,7 @@ export function EquipmentFormView({
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-[#082F12]/80 mb-1.5">
+                <label className="block text-sm font-semibold text-[#082F12]/80 mb-1.5">
                   Model <span className="text-red-700">*</span>
                 </label>
                 <input
@@ -535,7 +535,7 @@ export function EquipmentFormView({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#082F12]/80 mb-1.5">
+                <label className="block text-sm font-semibold text-[#082F12]/80 mb-1.5">
                   Warranty Period
                 </label>
                 <select
@@ -644,7 +644,7 @@ export function EquipmentFormView({
 
           {/* C. SPECIFICATION */}
           <section>
-            <h3 className="font-display text-sm font-bold tracking-wide text-[#0C4319] pb-3 border-b border-[#0C4319]/12">
+            <h3 className="font-display text-base font-bold tracking-wide text-[#0C4319] pb-3 border-b border-[#0C4319]/12">
               C. Specification
             </h3>
             <p className="mt-2 text-xs text-[#082F12]/60">
@@ -652,7 +652,7 @@ export function EquipmentFormView({
             </p>
             <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-[#082F12]/80 mb-1.5">
+                <label className="block text-sm font-semibold text-[#082F12]/80 mb-1.5">
                   CPU (Processor)
                 </label>
                 <input
@@ -686,7 +686,7 @@ export function EquipmentFormView({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#082F12]/80 mb-1.5">
+                <label className="block text-sm font-semibold text-[#082F12]/80 mb-1.5">
                   RAM — (Model) Capacity (Hz)
                 </label>
                 <input
@@ -708,7 +708,7 @@ export function EquipmentFormView({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#082F12]/80 mb-1.5">
+                <label className="block text-sm font-semibold text-[#082F12]/80 mb-1.5">
                   SSD / HDD — Type (Model) Capacity
                 </label>
                 <input
@@ -747,12 +747,12 @@ export function EquipmentFormView({
 
           {/* D. PROCUREMENT INFORMATION */}
           <section>
-            <h3 className="font-display text-sm font-bold tracking-wide text-[#0C4319] pb-3 border-b border-[#0C4319]/12">
+            <h3 className="font-display text-base font-bold tracking-wide text-[#0C4319] pb-3 border-b border-[#0C4319]/12">
               D. Procurement Information
             </h3>
             <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-[#082F12]/80 mb-1.5">PO</label>
+                <label className="block text-sm font-semibold text-[#082F12]/80 mb-1.5">PO</label>
                 <input
                   type="text"
                   value={fields.po}
@@ -763,7 +763,7 @@ export function EquipmentFormView({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#082F12]/80 mb-1.5">
+                <label className="block text-sm font-semibold text-[#082F12]/80 mb-1.5">
                   Invoice
                 </label>
                 <input
@@ -776,7 +776,7 @@ export function EquipmentFormView({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#082F12]/80 mb-1.5">
+                <label className="block text-sm font-semibold text-[#082F12]/80 mb-1.5">
                   Amount (RM)
                 </label>
                 <input
@@ -794,11 +794,11 @@ export function EquipmentFormView({
 
           {/* E. ADDITIONAL INFORMATION */}
           <section>
-            <h3 className="font-display text-sm font-bold tracking-wide text-[#0C4319] pb-3 border-b border-[#0C4319]/12">
+            <h3 className="font-display text-base font-bold tracking-wide text-[#0C4319] pb-3 border-b border-[#0C4319]/12">
               E. Additional Information
             </h3>
             <div className="mt-4">
-              <label className="block text-xs font-semibold text-[#082F12]/80 mb-1.5">
+              <label className="block text-sm font-semibold text-[#082F12]/80 mb-1.5">
                 Remarks
               </label>
               <textarea

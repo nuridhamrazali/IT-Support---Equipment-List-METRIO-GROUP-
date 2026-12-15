@@ -747,6 +747,21 @@ export async function ensureMasterSheetSchema(
         });
       }
 
+      if (layout.idxMap.requestDate >= 0) {
+        const headerRow = allEquipmentRows[layout.headerRowIdx] || [];
+        const currentDateHeader = String(headerRow[layout.idxMap.requestDate] ?? '').trim();
+        if (/^(request date|req\.?\s*date)$/i.test(currentDateHeader)) {
+          const dateCol = columnIndexToLetter(layout.idxMap.requestDate);
+          const headerRowNum = layout.headerRowIdx + 1;
+          await updateRangeValues(
+            spreadsheetId,
+            `'${SHEET_TABS.EQUIPMENT}'!${dateCol}${headerRowNum}`,
+            [['Purchase Date']],
+            token
+          );
+        }
+      }
+
       // Populate separated Model / CPU / RAM / SSD / HDD directly in Google Sheets for legacy rows
       if (
         layout.idxMap.model >= 0 &&

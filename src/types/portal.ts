@@ -122,7 +122,7 @@ export interface AuthBootstrapStatus {
 }
 
 export const EQUIPMENT_COLUMN_HEADERS = [
-  'Request Date',
+  'Purchase Date',
   'Loc.',
   'Dept.',
   'Name',
