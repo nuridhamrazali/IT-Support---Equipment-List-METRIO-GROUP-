@@ -16,6 +16,7 @@ import { UsersView } from './components/UsersView.tsx';
 import { WarrantyMaintenanceView } from './components/WarrantyMaintenanceView.tsx';
 import { WorkspaceConnectView } from './components/WorkspaceConnectView.tsx';
 import { api, clearApiCredentials, setApiCredentials } from './lib/api.ts';
+import { isSafeLogoDataUrl } from './lib/format.ts';
 import type {
   AuditLogEntry,
   AuthBootstrapStatus,
@@ -73,6 +74,72 @@ export default function App() {
     const timer = setTimeout(() => setToast(null), 5000);
     return () => clearTimeout(timer);
   }, [toast]);
+
+  const activeLogoDataUrl = settings.logoDataUrl || bootstrap?.logoDataUrl || '';
+
+  useEffect(() => {
+    const applyFaviconHref = (href: string) => {
+      const links = document.querySelectorAll<HTMLLinkElement>(
+        "link[rel='icon'], link[rel='shortcut icon'], link[rel='apple-touch-icon']"
+      );
+      links.forEach((link) => {
+        if (link.rel === 'icon' && link.sizes.value === '32x32' && href === '/favicon.png') {
+          link.href = '/favicon-32x32.png';
+        } else if (link.rel === 'apple-touch-icon' && href === '/favicon.png') {
+          link.href = '/apple-touch-icon.png';
+        } else {
+          link.href = href;
+        }
+      });
+    };
+
+    if (!activeLogoDataUrl || !isSafeLogoDataUrl(activeLogoDataUrl)) {
+      applyFaviconHref('/favicon.png');
+      return;
+    }
+
+    let cancelled = false;
+    const img = new Image();
+    img.onload = () => {
+      if (cancelled) return;
+      const size = 128;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        applyFaviconHref(activeLogoDataUrl);
+        return;
+      }
+
+      const r = 24;
+      const inset = 4;
+      const w = size - inset * 2;
+      ctx.beginPath();
+      ctx.roundRect(inset, inset, w, w, r);
+      ctx.fillStyle = '#F7F8F5';
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = '#9E8356';
+      ctx.stroke();
+
+      const maxInner = size - 28;
+      const scale = Math.min(maxInner / (img.naturalWidth || maxInner), maxInner / (img.naturalHeight || maxInner));
+      const drawW = (img.naturalWidth || maxInner) * scale;
+      const drawH = (img.naturalHeight || maxInner) * scale;
+      ctx.drawImage(img, (size - drawW) / 2, (size - drawH) / 2, drawW, drawH);
+
+      applyFaviconHref(canvas.toDataURL('image/png'));
+    };
+    img.onerror = () => {
+      if (!cancelled) applyFaviconHref('/favicon.png');
+    };
+    img.src = activeLogoDataUrl;
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeLogoDataUrl]);
 
   const loadBootstrapStatus = useCallback(async () => {
     try {
