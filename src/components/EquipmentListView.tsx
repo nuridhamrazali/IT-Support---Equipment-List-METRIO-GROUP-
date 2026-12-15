@@ -57,7 +57,6 @@ type SortKey =
   | 'loc'
   | 'dept'
   | 'name'
-  | 'historicalUser'
   | 'pcNotebook'
   | 'runningNo'
   | 'computerName'
@@ -76,7 +75,6 @@ const COLUMNS: Array<{ key: SortKey; label: string; align?: 'right' | 'left' }> 
   { key: 'loc', label: 'Loc.' },
   { key: 'dept', label: 'Dept.' },
   { key: 'name', label: 'Name' },
-  { key: 'historicalUser', label: 'Historical User' },
   { key: 'pcNotebook', label: 'PC / Notebook' },
   { key: 'runningNo', label: 'Running No.' },
   { key: 'computerName', label: 'Computer Name' },
@@ -186,7 +184,6 @@ export function EquipmentListView({
         const searchable = [
           typeAliases,
           r.name,
-          r.historicalUser,
           r.computerName,
           r.serviceTagNo,
           r.runningNo,
@@ -626,9 +623,6 @@ export function EquipmentListView({
                     <td className="px-3.5 py-2.5 whitespace-nowrap font-medium">{row.loc}</td>
                     <td className="px-3.5 py-2.5 whitespace-nowrap font-medium">{row.dept}</td>
                     <td className="px-3.5 py-2.5 whitespace-nowrap font-semibold">{row.name}</td>
-                    <td className="px-3.5 py-2.5 whitespace-nowrap text-[#082F12]/70">
-                      {row.historicalUser || '—'}
-                    </td>
                     <td className="px-3.5 py-2.5 whitespace-nowrap">
                       {row.pcNotebook}
                     </td>
@@ -779,10 +773,6 @@ export function EquipmentListView({
                 <div>
                   <span className="text-xs text-[#082F12]/55">Assigned Name</span>
                   <p className="font-semibold mt-0.5">{detailRecord.name}</p>
-                </div>
-                <div>
-                  <span className="text-xs text-[#082F12]/55">Historical User</span>
-                  <p className="font-medium mt-0.5">{detailRecord.historicalUser || '—'}</p>
                 </div>
                 <div>
                   <span className="text-xs text-[#082F12]/55">Equipment Type</span>

@@ -826,7 +826,6 @@ export function createApiApp(): express.Express {
         loc: String(body.loc || '').trim(),
         dept: String(body.dept || '').trim(),
         name: String(body.name || '').trim(),
-        historicalUser: String(body.historicalUser || '').trim(),
         pcNotebook: (String(body.pcNotebook || 'PC').trim() === 'Notebook' ? 'Notebook' : 'PC') as
           | 'PC'
           | 'Notebook',
@@ -878,7 +877,6 @@ export function createApiApp(): express.Express {
         loc: String(body.loc || '').trim(),
         dept: String(body.dept || '').trim(),
         name: String(body.name || '').trim(),
-        historicalUser: String(body.historicalUser || '').trim(),
         pcNotebook: (String(body.pcNotebook || 'PC').trim() === 'Notebook' ? 'Notebook' : 'PC') as
           | 'PC'
           | 'Notebook',
@@ -1094,7 +1092,6 @@ export function createApiApp(): express.Express {
             const hay = [
               typeAliases,
               r.name,
-              r.historicalUser,
               r.computerName,
               r.serviceTagNo,
               r.runningNo,

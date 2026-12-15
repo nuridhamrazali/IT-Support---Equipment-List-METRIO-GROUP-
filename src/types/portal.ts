@@ -9,7 +9,6 @@ export interface EquipmentRecord {
   loc: string;
   dept: string;
   name: string;
-  historicalUser: string;
   pcNotebook: EquipmentType;
   runningNo: string;
   computerName: string;
@@ -126,7 +125,6 @@ export const EQUIPMENT_COLUMN_HEADERS = [
   'Loc.',
   'Dept.',
   'Name',
-  'Historical User',
   'PC / Notebook',
   'Running No.',
   'Computer Name',

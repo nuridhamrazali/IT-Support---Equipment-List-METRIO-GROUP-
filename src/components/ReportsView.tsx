@@ -137,7 +137,8 @@ export function ReportsView({
           Reports &amp; Export
         </h2>
         <p className="mt-1 text-sm text-white/75">
-          Generate audit-ready Excel (.xlsx) and CSV workbooks preserving all 14 official columns.
+          Generate audit-ready Excel (.xlsx) and CSV workbooks preserving all{' '}
+          {EQUIPMENT_COLUMN_HEADERS.length} official columns.
         </p>
       </div>
 
@@ -350,7 +351,7 @@ export function ReportsView({
         </div>
 
         <div className="pt-4 border-t border-[#0C4319]/8 text-xs text-[#082F12]/60">
-          Included Columns (14): {EQUIPMENT_COLUMN_HEADERS.join(' · ')}
+          Included Columns ({EQUIPMENT_COLUMN_HEADERS.length}): {EQUIPMENT_COLUMN_HEADERS.join(' · ')}
         </div>
       </div>
     </div>

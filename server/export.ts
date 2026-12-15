@@ -16,9 +16,6 @@ function parseDateForExcel(isoDate: string): Date | string {
 
 const EXPORT_HEADERS = [
   ...EQUIPMENT_COLUMN_HEADERS,
-  'CPU',
-  'RAM',
-  'SSD / HDD',
   'Warranty Period',
   'Warranty Expiry',
 ] as const;
@@ -77,19 +74,18 @@ export async function generateEquipmentXlsx(
       rec.loc,
       rec.dept,
       rec.name,
-      rec.historicalUser,
       rec.pcNotebook,
       rec.runningNo,
       rec.computerName,
       rec.serviceTagNo,
       rec.model,
+      rec.cpu || '',
+      rec.ram || '',
+      rec.storage || '',
       rec.po,
       rec.invoice,
       rec.amountRm,
       rec.remarks,
-      rec.cpu || '',
-      rec.ram || '',
-      rec.storage || '',
       rec.warrantyPeriod || '',
       rec.warrantyExpiry ? toSheetDisplayDate(rec.warrantyExpiry) : '',
     ];
@@ -121,7 +117,7 @@ export async function generateEquipmentXlsx(
       if (colNumber === 1) {
         cell.numFmt = 'dd/mm/yyyy';
         cell.alignment = { vertical: 'middle', horizontal: 'center' };
-      } else if (colNumber === 13) {
+      } else if (colNumber === 15) {
         cell.numFmt = '"RM "#,##0.00';
         cell.alignment = { vertical: 'middle', horizontal: 'right' };
       }
@@ -129,7 +125,7 @@ export async function generateEquipmentXlsx(
       const displayLen =
         colNumber === 1
           ? 12
-          : colNumber === 13
+          : colNumber === 15
           ? `RM ${rec.amountRm.toFixed(2)}`.length + 2
           : String(rowValues[colNumber - 1] ?? '').length;
       if (displayLen > colLengths[colNumber - 1]) {
@@ -164,19 +160,18 @@ export function generateEquipmentCsv(records: EquipmentRecord[]): string {
       rec.loc,
       rec.dept,
       rec.name,
-      rec.historicalUser,
       rec.pcNotebook,
       rec.runningNo,
       rec.computerName,
       rec.serviceTagNo,
       rec.model,
+      rec.cpu || '',
+      rec.ram || '',
+      rec.storage || '',
       rec.po,
       rec.invoice,
       rec.amountRm.toFixed(2),
       rec.remarks,
-      rec.cpu || '',
-      rec.ram || '',
-      rec.storage || '',
       rec.warrantyPeriod || '',
       rec.warrantyExpiry ? toSheetDisplayDate(rec.warrantyExpiry) : '',
     ]

@@ -25,7 +25,6 @@ interface FormFields {
   loc: string;
   dept: string;
   name: string;
-  historicalUser: string;
   pcNotebook: EquipmentType;
   runningNo: string;
   computerName: string;
@@ -109,7 +108,6 @@ export function EquipmentFormView({
         loc: initialRecord.loc,
         dept: initialRecord.dept,
         name: initialRecord.name,
-        historicalUser: initialRecord.historicalUser,
         pcNotebook: initialRecord.pcNotebook,
         runningNo: initialRecord.runningNo,
         computerName: initialRecord.computerName,
@@ -136,7 +134,6 @@ export function EquipmentFormView({
       loc: activeLocations[0]?.code || '',
       dept: activeDepartments[0]?.code || '',
       name: '',
-      historicalUser: '',
       pcNotebook: 'Notebook',
       runningNo: '',
       computerName: '',
@@ -233,7 +230,6 @@ export function EquipmentFormView({
         loc: fields.loc.trim(),
         dept: fields.dept.trim(),
         name: fields.name.trim(),
-        historicalUser: fields.historicalUser.trim(),
         pcNotebook: fields.pcNotebook,
         runningNo: fields.runningNo.trim(),
         computerName: fields.computerName.trim(),

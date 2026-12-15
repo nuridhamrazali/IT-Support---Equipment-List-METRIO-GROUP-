@@ -32,9 +32,6 @@ const EQUIPMENT_FULL_HEADERS = [
   'Updated At',
   'Warranty Period',
   'Warranty Expiry',
-  'CPU',
-  'RAM',
-  'SSD / HDD',
 ];
 
 const MAINTENANCE_HEADERS = [
@@ -943,7 +940,6 @@ type EquipmentFieldKey =
   | 'loc'
   | 'dept'
   | 'name'
-  | 'historicalUser'
   | 'pcNotebook'
   | 'runningNo'
   | 'computerName'
@@ -985,9 +981,6 @@ function matchEquipmentHeader(label: string): EquipmentFieldKey | null {
   if (/^(request date|req date|date|purchase date)$/.test(label)) return 'requestDate';
   if (/^(loc|location|office|branch|site|outlet)$/.test(label)) return 'loc';
   if (/^(dept|department|division|team|unit)$/.test(label)) return 'dept';
-  if (/^(historical user|previous user|old user|former user|history|ex user)$/.test(label)) {
-    return 'historicalUser';
-  }
   if (/^(name|user|staff|staff name|employee|employee name|assigned to|current user|pic|owner|holder)$/.test(label)) {
     return 'name';
   }
@@ -1038,7 +1031,6 @@ function detectEquipmentHeaderLayout(allRows: string[][]): EquipmentHeaderLayout
     loc: -1,
     dept: -1,
     name: -1,
-    historicalUser: -1,
     pcNotebook: -1,
     runningNo: -1,
     computerName: -1,
@@ -1096,7 +1088,6 @@ function detectEquipmentHeaderLayout(allRows: string[][]): EquipmentHeaderLayout
     loc: bestMap.loc ?? -1,
     dept: bestMap.dept ?? -1,
     name: bestMap.name ?? -1,
-    historicalUser: bestMap.historicalUser ?? -1,
     pcNotebook: bestMap.pcNotebook ?? -1,
     runningNo: bestMap.runningNo ?? -1,
     computerName: bestMap.computerName ?? -1,
@@ -1140,7 +1131,6 @@ function buildEquipmentRowForLayout(
     loc: record.loc,
     dept: record.dept,
     name: record.name,
-    historicalUser: record.historicalUser,
     pcNotebook: record.pcNotebook,
     runningNo: record.runningNo,
     computerName: record.computerName,
@@ -1220,7 +1210,6 @@ function parseEquipmentSheetWithLayout(allRows: string[][]): {
       loc,
       dept,
       name,
-      historicalUser: getCell(row, idxMap.historicalUser),
       pcNotebook,
       runningNo,
       computerName,
@@ -1289,12 +1278,14 @@ export async function syncLegacyEquipmentTabIfEmpty(
       rec.loc,
       rec.dept,
       rec.name,
-      rec.historicalUser,
       rec.pcNotebook,
       rec.runningNo,
       rec.computerName,
       rec.serviceTagNo,
       rec.model,
+      rec.cpu || '',
+      rec.ram || '',
+      rec.storage || '',
       rec.po,
       rec.invoice,
       rec.amountRm,
@@ -1306,9 +1297,6 @@ export async function syncLegacyEquipmentTabIfEmpty(
       now,
       rec.warrantyPeriod || '',
       rec.warrantyExpiry ? toSheetDisplayDate(rec.warrantyExpiry) : '',
-      rec.cpu || '',
-      rec.ram || '',
-      rec.storage || '',
     ]);
 
     for (let i = 0; i < rowsToInsert.length; i += 250) {
@@ -1499,12 +1487,14 @@ export async function createEquipmentRecord(
             record.loc,
             record.dept,
             record.name,
-            record.historicalUser,
             record.pcNotebook,
             record.runningNo,
             record.computerName,
             record.serviceTagNo,
             record.model,
+            record.cpu || '',
+            record.ram || '',
+            record.storage || '',
             record.po,
             record.invoice,
             record.amountRm,
@@ -1516,12 +1506,9 @@ export async function createEquipmentRecord(
             record.updatedAt,
             record.warrantyPeriod || '',
             record.warrantyExpiry ? toSheetDisplayDate(record.warrantyExpiry) : '',
-            record.cpu || '',
-            record.ram || '',
-            record.storage || '',
           ];
 
-    const endColLetter = columnIndexToLetter(Math.max(row.length - 1, 23));
+    const endColLetter = columnIndexToLetter(Math.max(row.length - 1, 22));
     await appendRangeValues(spreadsheetId, `'${SHEET_TABS.EQUIPMENT}'!A:${endColLetter}`, [row], token);
     await appendAuditLog(spreadsheetId, token, {
       userEmail: actor.email,
@@ -1615,12 +1602,14 @@ export async function updateEquipmentRecord(
             updated.loc,
             updated.dept,
             updated.name,
-            updated.historicalUser,
             updated.pcNotebook,
             updated.runningNo,
             updated.computerName,
             updated.serviceTagNo,
             updated.model,
+            updated.cpu || '',
+            updated.ram || '',
+            updated.storage || '',
             updated.po,
             updated.invoice,
             updated.amountRm,
@@ -1632,12 +1621,9 @@ export async function updateEquipmentRecord(
             updated.updatedAt,
             updated.warrantyPeriod || '',
             updated.warrantyExpiry ? toSheetDisplayDate(updated.warrantyExpiry) : '',
-            updated.cpu || '',
-            updated.ram || '',
-            updated.storage || '',
           ];
 
-    const endColLetter = columnIndexToLetter(Math.max(row.length - 1, 23));
+    const endColLetter = columnIndexToLetter(Math.max(row.length - 1, 22));
     await updateRangeValues(
       spreadsheetId,
       `'${SHEET_TABS.EQUIPMENT}'!A${existing.rowIndex}:${endColLetter}${existing.rowIndex}`,
@@ -1652,7 +1638,6 @@ export async function updateEquipmentRecord(
       'loc',
       'dept',
       'name',
-      'historicalUser',
       'pcNotebook',
       'runningNo',
       'computerName',
@@ -1722,12 +1707,14 @@ export async function updateEquipmentWarranty(
             updated.loc,
             updated.dept,
             updated.name,
-            updated.historicalUser,
             updated.pcNotebook,
             updated.runningNo,
             updated.computerName,
             updated.serviceTagNo,
             updated.model,
+            updated.cpu || '',
+            updated.ram || '',
+            updated.storage || '',
             updated.po,
             updated.invoice,
             updated.amountRm,
@@ -1739,12 +1726,9 @@ export async function updateEquipmentWarranty(
             updated.updatedAt,
             updated.warrantyPeriod || '',
             updated.warrantyExpiry ? toSheetDisplayDate(updated.warrantyExpiry) : '',
-            updated.cpu || '',
-            updated.ram || '',
-            updated.storage || '',
           ];
 
-    const endColLetter = columnIndexToLetter(Math.max(row.length - 1, 23));
+    const endColLetter = columnIndexToLetter(Math.max(row.length - 1, 22));
     await updateRangeValues(
       spreadsheetId,
       `'${SHEET_TABS.EQUIPMENT}'!A${existing.rowIndex}:${endColLetter}${existing.rowIndex}`,
