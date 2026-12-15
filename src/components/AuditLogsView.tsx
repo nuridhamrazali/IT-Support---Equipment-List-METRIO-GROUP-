@@ -1333,11 +1333,19 @@ export function AuditLogsView({
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-[#0C4319]/10">
-                  <span className="text-[#082F12]/55">Spec</span>
-                  <p className="font-medium text-[#082F12]/85 mt-0.5">
-                    {selectedDeviceDetail.specSummary || 'CPU / RAM / Storage specs not set'}
-                  </p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-[#0C4319]/10">
+                  <div>
+                    <span className="text-[#082F12]/55">Location</span>
+                    <p className="font-semibold text-[#082F12] mt-0.5">
+                      {selectedDeviceDetail.matched?.loc || '—'}
+                    </p>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <span className="text-[#082F12]/55">Spec</span>
+                    <p className="font-medium text-[#082F12]/85 mt-0.5">
+                      {selectedDeviceDetail.specSummary || 'CPU / RAM / Storage specs not set'}
+                    </p>
+                  </div>
                 </div>
               </div>
 
