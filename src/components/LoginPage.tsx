@@ -241,7 +241,7 @@ export function LoginPage({ bootstrap, onAuthenticated }: LoginPageProps) {
               size="hero"
               variant="light"
             />
-            <p className="mt-3 text-[11px] font-semibold tracking-[0.16em] text-[#DFC48C]">
+            <p className="mt-3.5 font-display text-base sm:text-lg font-bold tracking-[0.12em] text-[#DFC48C]">
               {appTitle}
             </p>
           </div>
